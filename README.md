@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/AlfonnMarin/Vicsek-Collective-Motion/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfonnMarin/Vicsek-Collective-Motion/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
 Simulador en Python del **modelo de Vicsek** (1995) de partículas autopropulsadas. Muestra cómo el orden colectivo (bandadas de aves, bancos de peces) surge de reglas locales simples, sin líder, y cómo ese orden se rompe por encima de un nivel crítico de ruido (**transición de fase**).
 
@@ -44,7 +44,7 @@ La fundamentación teórica completa está en el [cuaderno de análisis](noteboo
 
 ## 2. Instalación y uso
 
-Requiere Python 3.9 o superior.
+Requiere Python 3.10 o superior.
 
 ```bash
 git clone https://github.com/AlfonnMarin/Vicsek-Collective-Motion.git

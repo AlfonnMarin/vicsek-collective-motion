@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Si usas este código, cítalo con estos metadatos."
-title: "Movimiento colectivo: simulación del modelo de Vicsek"
+message: "If you use this software, please cite it using these metadata."
+title: "Collective motion: simulation of the Vicsek model"
 type: software
 authors:
   - given-names: Alfonso
@@ -12,7 +12,7 @@ authors:
     family-names: López-Nava Velasco
   - given-names: Guillermo
     family-names: Larios Álvarez de Toledo
-repository-code: "https://github.com/AlfonnMarin/Vicsek-Collective-Motion"
+repository-code: "https://github.com/AlfonnMarin/vicsek-collective-motion"
 license: MIT
 version: 1.1.0
 keywords:

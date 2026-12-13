@@ -1,57 +1,59 @@
-# Movimiento colectivo: el modelo de Vicsek
+# Collective Motion: the Vicsek Model
 
-[![CI](https://github.com/AlfonnMarin/Vicsek-Collective-Motion/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfonnMarin/Vicsek-Collective-Motion/actions/workflows/ci.yml)
-[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/AlfonnMarin/vicsek-collective-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfonnMarin/vicsek-collective-motion/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-Simulador en Python del **modelo de Vicsek** (1995) de partículas autopropulsadas. Muestra cómo el orden colectivo (bandadas de aves, bancos de peces) surge de reglas locales simples, sin líder, y cómo ese orden se rompe por encima de un nivel crítico de ruido (**transición de fase**).
+*[Versión en español](README.es.md)*
 
-Trabajo final de la asignatura de **Programación** (1.º del Grado en Ingeniería Aeroespacial, ETSIAE-UPM, curso 2025-26), calificado con **9,4/10**.
+Python simulator of the **Vicsek model** (1995) of self-propelled particles. It shows how collective order (bird flocks, fish schools) emerges from simple local rules without a leader, and how that order breaks down above a critical noise level (**phase transition**).
 
-![Animación del modelo de Vicsek](docs/img/vicsek_animacion.gif)
+Final project for the **Programming** course (1st year, BSc in Aerospace Engineering, ETSIAE-UPM, 2025-26), graded **9.4/10**.
 
-## Contenido
+![Vicsek model animation](docs/img/vicsek_animacion.gif)
 
-1. [El modelo](#1-el-modelo)
-2. [Instalación y uso](#2-instalación-y-uso)
-3. [Resultados](#3-resultados)
-4. [Estructura del repositorio](#4-estructura-del-repositorio)
-5. [Implementación](#5-implementación)
-6. [Pruebas](#6-pruebas)
-7. [Autores](#7-autores)
-8. [Referencias](#8-referencias)
+## Contents
 
-## 1. El modelo
+1. [The model](#1-the-model)
+2. [Installation and usage](#2-installation-and-usage)
+3. [Results](#3-results)
+4. [Repository structure](#4-repository-structure)
+5. [Implementation](#5-implementation)
+6. [Tests](#6-tests)
+7. [Authors](#7-authors)
+8. [References](#8-references)
 
-N partículas se mueven con velocidad constante v₀ en un dominio cuadrado de lado L con fronteras periódicas (topología de toro). En cada paso de tiempo, cada partícula:
+## 1. The model
 
-1. **Se alinea:** adopta la dirección media de los vecinos que tiene dentro de un radio r.
-2. **Sufre ruido:** se le suma una perturbación aleatoria uniforme en [−η/2, η/2].
-3. **Avanza:** se desplaza v₀ en su nueva dirección.
+N particles move at constant speed v₀ in a square domain of side L with periodic boundaries (torus topology). At each time step, every particle:
+
+1. **Aligns:** takes the mean direction of the neighbours within a radius r.
+2. **Gets noise:** a uniform random perturbation in [−η/2, η/2] is added.
+3. **Moves:** advances v₀ in its new direction.
 
 ```
 θᵢ(t+1) = ⟨θⱼ(t)⟩_{|rᵢ − rⱼ| ≤ r} + ξᵢ(t)
 rᵢ(t+1) = rᵢ(t) + v₀ · (cos θᵢ, sin θᵢ)
 ```
 
-El grado de coordinación se mide con el **parámetro de orden**, que vale 1 si todas las partículas van en la misma dirección y 0 si se mueven al azar:
+The degree of coordination is measured with the **order parameter**, which is 1 when all particles move in the same direction and 0 when they move at random:
 
 ```
 φ = | (1/N) Σ (cos θᵢ, sin θᵢ) |
 ```
 
-La fundamentación teórica completa está en el [cuaderno de análisis](notebooks/Vicsek_Analysis_Notebook.ipynb).
+The full theoretical background is in the [analysis notebook](notebooks/Vicsek_Analysis_Notebook.ipynb) (in Spanish).
 
-## 2. Instalación y uso
+## 2. Installation and usage
 
-Requiere Python 3.10 o superior.
+Requires Python 3.10 or later.
 
 ```bash
-git clone https://github.com/AlfonnMarin/Vicsek-Collective-Motion.git
+git clone https://github.com/AlfonnMarin/vicsek-collective-motion.git
 ```
 
 ```bash
-cd Vicsek-Collective-Motion
+cd vicsek-collective-motion
 ```
 
 ```bash
@@ -62,22 +64,22 @@ pip install -r requirements.txt
 python vicsek_simulation.py
 ```
 
-El programa pide por consola una semilla (opcional, para reproducir resultados), el modo y los parámetros. Pulsando Enter se usan los valores por defecto.
+The program asks in the console for a seed (optional, to reproduce results), the mode and the parameters. Pressing Enter uses the defaults. The console interface is in Spanish.
 
-| Modo | Qué hace |
+| Mode | What it does |
 |---|---|
-| 1. Animación | Muestra en tiempo real el movimiento de las partículas, coloreadas según su dirección, y el orden φ en cada paso. |
-| 2. Experimento | Barre el ruido η de 0 a 5, mide φ en régimen estacionario y dibuja la transición de fase con el punto crítico estimado. |
+| 1. Animation | Shows the particles moving in real time, coloured by heading, with the order φ at each step. |
+| 2. Experiment | Sweeps the noise η from 0 to 5, measures φ in steady state and plots the phase transition with the estimated critical point. |
 
-| Parámetro | Defecto | Significado |
+| Parameter | Default | Meaning |
 |---|---|---|
-| N | 300 | Número de partículas |
-| L | 20,0 | Lado del dominio |
-| v | 0,2 | Velocidad (desplazamiento por paso) |
-| r | 1,0 | Radio de interacción |
-| η | 0,3 | Amplitud del ruido (solo en modo animación) |
+| N | 300 | Number of particles |
+| L | 20.0 | Domain side |
+| v | 0.2 | Speed (displacement per step) |
+| r | 1.0 | Interaction radius |
+| η | 0.3 | Noise amplitude (animation mode only) |
 
-### Uso desde código
+### Using it from code
 
 ```python
 import numpy as np
@@ -89,60 +91,62 @@ for _ in range(300):
     sim.paso_simulacion()
 print(sim.calcular_orden_global())
 
-res = barrido_ruido(N=400, L=10.0)   # transición de fase
+res = barrido_ruido(N=400, L=10.0)   # noise sweep (phase transition)
 print(res.ruido_critico)
 ```
 
-## 3. Resultados
+## 3. Results
 
-**Ruido bajo frente a ruido alto.** Con la misma densidad, el sistema forma bandadas alineadas con poco ruido (φ ≈ 1) y se desordena con mucho ruido (φ ≈ 0).
+**Low noise vs high noise.** At the same density, the system forms aligned flocks with little noise (φ ≈ 1) and becomes disordered with a lot of noise (φ ≈ 0).
 
-![Fase ordenada y fase desordenada](docs/img/instantaneas_orden_desorden.png)
+![Ordered and disordered phases](docs/img/instantaneas_orden_desorden.png)
 
-**Transición de fase.** Orden medio φ frente al ruido η. Las barras son la desviación típica de φ en el régimen estacionario; el punto crítico η_c se estima donde esas fluctuaciones son máximas.
+**Phase transition.** Mean order φ versus noise η. Error bars are the standard deviation of φ in steady state; the critical point η_c is estimated where those fluctuations peak.
 
-| Densidad baja (ρ = 0,75; valores por defecto) | Densidad alta (ρ = 4) |
+| Low density (ρ = 0.75; defaults) | High density (ρ = 4) |
 |---|---|
-| ![Transición de fase con ρ = 0,75](docs/img/transicion_fase_rho075.png) | ![Transición de fase con ρ = 4](docs/img/transicion_fase_rho4.png) |
-| η_c ≈ 1,7 | η_c ≈ 3,5 |
+| ![Phase transition at ρ = 0.75](docs/img/transicion_fase_rho075.png) | ![Phase transition at ρ = 4](docs/img/transicion_fase_rho4.png) |
+| η_c ≈ 1.7 | η_c ≈ 3.5 |
 
-Cuanto mayor es la densidad, más vecinos tiene cada partícula y más ruido hace falta para destruir el orden: η_c crece con ρ.
+The higher the density, the more neighbours each particle has and the more noise is needed to destroy the order: η_c increases with ρ.
 
-Todas estas figuras se generan con el código del repositorio y semilla fija:
+All these figures are generated with the code in this repository and a fixed seed:
 
 ```bash
 python scripts/generate_figures.py
 ```
 
-## 4. Estructura del repositorio
+## 4. Repository structure
 
 ```
-Vicsek-Collective-Motion/
-├── vicsek_simulation.py            Programa principal (menú de consola)
+vicsek-collective-motion/
+├── vicsek_simulation.py            Main program (console menu)
 ├── vicsek/
-│   ├── model.py                    Clase VicsekSimulation: dinámica del modelo
-│   ├── experiment.py               Barrido de ruido (transición de fase)
-│   └── visualization.py            Animación y gráfica de la transición
+│   ├── model.py                    VicsekSimulation class: model dynamics
+│   ├── experiment.py               Noise sweep (phase transition)
+│   └── visualization.py            Animation and phase-transition plot
 ├── notebooks/
-│   ├── Vicsek_Analysis_Notebook.ipynb   Cuaderno con la teoría, el desarrollo y las conclusiones
-│   └── img/                        Esquemas usados en el cuaderno
+│   ├── Vicsek_Analysis_Notebook.ipynb   Notebook with theory, development and conclusions
+│   └── img/                        Diagrams used in the notebook
 ├── docs/
-│   ├── Vicsek_Model_Presentation.pdf    Presentación (se ve directamente en GitHub)
-│   ├── Vicsek_Model_Presentation.pptx   Presentación original
-│   └── img/                        Figuras de resultados
-├── scripts/generate_figures.py     Regenera las figuras de docs/img
-├── tests/test_model.py             Pruebas automáticas
+│   ├── Vicsek_Model_Presentation.pdf    Presentation (viewable directly on GitHub)
+│   ├── Vicsek_Model_Presentation.pptx   Original presentation
+│   └── img/                        Result figures
+├── scripts/generate_figures.py     Regenerates the figures in docs/img
+├── tests/test_model.py             Automated tests
 └── requirements.txt
 ```
 
-## 5. Implementación
+The notebook, the presentation and the code identifiers are in Spanish.
 
-- **Vectorización con NumPy.** El estado del sistema son dos matrices (posiciones N×2 y ángulos N). Las distancias entre todos los pares se calculan de una vez con *broadcasting*, sin bucles de Python.
-- **Convención de mínima imagen.** En el toro, la separación entre dos partículas se corrige con Δx − L·round(Δx/L), de modo que dos partículas a ambos lados de un borde se reconocen como vecinas.
-- **Promedio angular vectorial.** La dirección media se obtiene sumando los vectores unitarios (cos θ, sin θ) y aplicando `arctan2`. Así se evita el error del promedio aritmético de ángulos cerca de ±π (la media de 179° y −179° es 180°, no 0°).
-- **Protocolo del experimento.** Para cada nivel de ruido se descartan 200 pasos de transitorio y se promedia φ durante 100 pasos.
+## 5. Implementation
 
-## 6. Pruebas
+- **NumPy vectorisation.** The system state is two arrays (positions N×2 and angles N). All pairwise distances are computed at once with broadcasting, without Python loops.
+- **Minimum image convention.** On the torus, the separation between two particles is corrected as Δx − L·round(Δx/L), so two particles on either side of a boundary are recognised as neighbours.
+- **Vector angular average.** The mean heading is obtained by summing the unit vectors (cos θ, sin θ) and applying `arctan2`. This avoids the error of averaging angles arithmetically near ±π (the mean of 179° and −179° is 180°, not 0°).
+- **Experiment protocol.** For each noise level, 200 transient steps are discarded and φ is averaged over 100 steps.
+
+## 6. Tests
 
 ```bash
 pip install pytest
@@ -152,20 +156,20 @@ pip install pytest
 pytest
 ```
 
-Las pruebas comprueban que las partículas permanecen en el dominio y se mueven a velocidad constante, el parámetro de orden en casos límite, la interacción a través de las fronteras periódicas y la transición orden-desorden. GitHub Actions las ejecuta en cada cambio.
+The tests check that particles stay inside the domain and move at constant speed, the order parameter in limiting cases, interaction across the periodic boundaries and the order–disorder transition. GitHub Actions runs them on every change.
 
-## 7. Autores
+## 7. Authors
 
-Trabajo en grupo (grupo M4, 1.º GIA):
+Group project (group M4, 1st year Aerospace Engineering):
 
-- **Alfonso Marín-Herlinger Requena**: arquitectura y desarrollo del motor de simulación vectorizado, matemática de la topología toroidal, análisis de la transición de fase y coordinación del proyecto.
+- **Alfonso Marín-Herlinger Requena**: architecture and development of the vectorised simulation engine, toroidal topology, phase-transition analysis and project coordination.
 - Jaime Márquez Andrés
 - Bruno López-Nava Velasco
 - Guillermo Larios Álvarez de Toledo
 
-Asignatura de Programación, profesor Santiago Madruga. ETSIAE, Universidad Politécnica de Madrid.
+Programming course, lecturer Santiago Madruga. ETSIAE, Universidad Politécnica de Madrid.
 
-## 8. Referencias
+## 8. References
 
-1. Vicsek, T., Czirók, A., Ben-Jacob, E., Cohen, I. y Shochet, O. (1995). *Novel type of phase transition in a system of self-driven particles*. Physical Review Letters, 75(6), 1226.
+1. Vicsek, T., Czirók, A., Ben-Jacob, E., Cohen, I. and Shochet, O. (1995). *Novel type of phase transition in a system of self-driven particles*. Physical Review Letters, 75(6), 1226.
 2. Reynolds, C. W. (1987). *Flocks, herds and schools: A distributed behavioral model*. SIGGRAPH '87.

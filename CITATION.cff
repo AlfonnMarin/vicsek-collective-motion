@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si usas este código, cítalo con estos metadatos."
+title: "Movimiento colectivo: simulación del modelo de Vicsek"
+type: software
+authors:
+  - given-names: Alfonso
+    family-names: Marín-Herlinger Requena
+    affiliation: "ETSIAE, Universidad Politécnica de Madrid"
+  - given-names: Jaime
+    family-names: Márquez Andrés
+  - given-names: Bruno
+    family-names: López-Nava Velasco
+  - given-names: Guillermo
+    family-names: Larios Álvarez de Toledo
+repository-code: "https://github.com/AlfonnMarin/Vicsek-Collective-Motion"
+license: MIT
+version: 1.1.0
+keywords:
+  - Vicsek model
+  - collective motion
+  - active matter
+  - phase transition
+  - Python

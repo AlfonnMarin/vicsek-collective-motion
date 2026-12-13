@@ -1,0 +1,8 @@
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
+*.pptx binary
